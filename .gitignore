@@ -1,19 +1,16 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Angular build output
-front-end/dist
-front-end/tmp
-front-end/out-tsc
-front-end/.angular/cache
-front-end/coverage
+dist
+tmp
+out-tsc
+.angular/cache
+coverage
 
 # Node
-front-end/node_modules
+node_modules
 npm-debug.log
 yarn-error.log
-
-# Java build output
-back-end/target
 
 # IDEs and editors
 .idea/

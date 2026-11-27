@@ -5,7 +5,7 @@
     {
       "type": "npm",
       "script": "start",
-      "path": "front-end/",
+      "path": "",
       "label": "npm: start",
       "isBackground": true,
       "problemMatcher": {
@@ -25,7 +25,7 @@
     {
       "type": "npm",
       "script": "test",
-      "path": "front-end/",
+      "path": "",
       "label": "npm: test",
       "isBackground": true,
       "problemMatcher": {

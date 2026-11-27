@@ -1,11 +1,17 @@
 import { WeekDay } from './models';
 
+/**
+ * Marathon block (3 runs a week): Wednesday quality, Friday marathon-pace, Sunday long run.
+ *
+ * Legs sit on Monday: the day after the long run, 48 h before Wednesday's quality session.
+ * Thursday and Saturday carry upper body only, so Friday's and Sunday's runs start on fresh legs.
+ */
 export const WEEK_PLAN: WeekDay[] = [
   {
     day: 'Lundi',
-    strengthSessionId: 'pecs-triceps',
-    strengthLabel: 'Pecs + Triceps',
-    cardio: { label: 'Course – footing 40-50 min EF', running: true, swimming: false },
+    strengthSessionId: 'jambes',
+    strengthLabel: 'Jambes',
+    cardio: null,
   },
   {
     day: 'Mardi',
@@ -18,7 +24,7 @@ export const WEEK_PLAN: WeekDay[] = [
     strengthSessionId: null,
     strengthLabel: null,
     cardio: {
-      label: 'Course – fractionné/seuil + Natation',
+      label: 'Course – qualité (fractionné/seuil) + Natation',
       running: true,
       swimming: true,
     },
@@ -34,18 +40,16 @@ export const WEEK_PLAN: WeekDay[] = [
     strengthSessionId: null,
     strengthLabel: null,
     cardio: {
-      label: 'Course – spécifique semi + Natation',
+      label: 'Course – allure marathon + Natation',
       running: true,
       swimming: true,
     },
   },
   {
-    // Phase 3 asks for four runs and three strength sessions. Legs are the one to drop:
-    // running four times a week, long run included, already loads them heavily.
     day: 'Samedi',
-    strengthSessionId: null,
-    strengthLabel: null,
-    cardio: { label: 'Repos', running: false, swimming: false },
+    strengthSessionId: 'pecs-triceps',
+    strengthLabel: 'Pecs + Triceps',
+    cardio: null,
   },
   {
     day: 'Dimanche',
