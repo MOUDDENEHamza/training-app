@@ -4,8 +4,8 @@ import { WeekDay } from './models';
  * Marathon block: strength Mon/Tue/Thu/Sat, runs Mon/Wed/Sun, swimming Wed/Fri.
  *
  * Monday's run is an easy recovery run after the long run, Wednesday carries the quality work,
- * Sunday is the long run. Saturday legs sit right before it, so the legs session spares the
- * deadlift on heavy long-run weeks (see its intro).
+ * Sunday is the long run. Legs sit on Thursday, 48 h before the long run, and shoulders on
+ * Saturday, so no squat or deadlift happens the day before it.
  */
 export const WEEK_PLAN: WeekDay[] = [
   {
@@ -32,8 +32,8 @@ export const WEEK_PLAN: WeekDay[] = [
   },
   {
     day: 'Jeudi',
-    strengthSessionId: 'epaules',
-    strengthLabel: 'Épaules',
+    strengthSessionId: 'jambes',
+    strengthLabel: 'Jambes (allégées)',
     cardio: null,
   },
   {
@@ -44,8 +44,8 @@ export const WEEK_PLAN: WeekDay[] = [
   },
   {
     day: 'Samedi',
-    strengthSessionId: 'jambes',
-    strengthLabel: 'Jambes',
+    strengthSessionId: 'epaules',
+    strengthLabel: 'Épaules',
     cardio: null,
   },
   {

@@ -99,6 +99,7 @@
       <table class="splits-table">
         <thead>
           <tr>
+            <th></th>
             @for (split of program.splitTargets; track split.distance) {
               <th>{{ split.distance }}</th>
             }
@@ -106,13 +107,30 @@
         </thead>
         <tbody>
           <tr>
+            <td class="allure-cell">{{ program.splitLabels[0] }}</td>
             @for (split of program.splitTargets; track split.distance) {
               <td>{{ split.time }}</td>
+            }
+          </tr>
+          <tr>
+            <td class="allure-cell">{{ program.splitLabels[1] }}</td>
+            @for (split of program.splitTargets; track split.distance) {
+              <td>{{ split.planBTime }}</td>
             }
           </tr>
         </tbody>
       </table>
     </div>
+  </div>
+
+  <div class="card notes-card">
+    <h2>Notes</h2>
+    @for (note of program.notes; track note.title) {
+      <h3>{{ note.title }}</h3>
+      @for (item of note.items; track item) {
+        <p>{{ item }}</p>
+      }
+    }
   </div>
 
   @if (openSession(); as open) {

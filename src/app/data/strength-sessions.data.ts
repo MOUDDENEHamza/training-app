@@ -255,106 +255,12 @@ export const STRENGTH_SESSIONS: StrengthSession[] = [
     ],
   },
   {
-    id: 'epaules',
-    name: 'Épaules',
-    day: 'Jeudi',
-    theme: 'purple',
-    intro: 'Développé militaire en force. Isolation en hypertrophie. Finisher abdos.',
-    groups: [
-      {
-        title: 'ÉCHAUFFEMENT',
-        exercises: [
-          {
-            id: 'rotation-externe-poulie',
-            name: 'Rotation externe poulie (chaque bras)',
-            scheme: '3×15',
-            weeks: w(['S1', '15×4kg'], ['S2', '15×4kg'], ['S3', '15×4kg']),
-          },
-        ],
-      },
-      {
-        title: 'ÉPAULES – FORCE',
-        exercises: [
-          {
-            id: 'dev-militaire-halteres',
-            name: 'Dév. militaire haltères',
-            scheme: '5×5 | Repos 3 min | Explosif',
-            weeks: w(
-              ['S1', '5×24kg'],
-              ['S2', '5×26kg'],
-              ['S3', '5×28kg'],
-              ['S4', '5×30kg'],
-              ['S5', '5×32kg']
-            ),
-          },
-        ],
-      },
-      {
-        title: 'ÉPAULES – HYPERTROPHIE',
-        exercises: [
-          {
-            id: 'elevations-laterales-halteres',
-            name: 'Élévations latérales haltères',
-            scheme: "3×12 | Repos 1'30",
-            weeks: w(['S1', '12×10kg'], ['S2', '12×12kg'], ['S3', '12×12kg']),
-          },
-          {
-            id: 'elevations-laterales-poulie',
-            name: 'Élévations latérales poulie',
-            scheme: "3×12 | Repos 1'30",
-            weeks: w(['S1', '12×7kg'], ['S2', '12×9kg'], ['S3', '12×9kg']),
-          },
-          {
-            id: 'oiseau-halteres',
-            name: 'Oiseau haltères',
-            scheme: "3×12 | Repos 1'30",
-            weeks: w(['S1', '12×8kg'], ['S2', '12×10kg'], ['S3', '12×10kg']),
-          },
-          {
-            id: 'face-pull',
-            name: 'Face pull',
-            scheme: "3×12 | Repos 1'30",
-            weeks: w(['S1', '12×42kg'], ['S2', '12×46kg'], ['S3', '12×52kg']),
-          },
-          {
-            id: 'shrug-halteres',
-            name: 'Shrug haltères',
-            scheme: "3×12 | Repos 1'30",
-            weeks: w(['S1', '12×28kg'], ['S2', '12×30kg'], ['S3', '12×32kg']),
-          },
-        ],
-      },
-      {
-        title: 'FINISHER',
-        exercises: [
-          {
-            id: 'abdos-planche',
-            name: 'Abdos – Planche',
-            scheme: '4×1 min',
-            weeks: w(['S1', '1 min'], ['S2', '1 min'], ['S3', '1 min'], ['S4', '1 min']),
-          },
-          {
-            id: 'chaise-roumaine',
-            name: 'Chaise roumaine',
-            scheme: '4 séries dégressives',
-            weeks: w(
-              ['S1', '5+15+5'],
-              ['S2', '5+12+5'],
-              ['S3', '5+10+5'],
-              ['S4', '5+8+5']
-            ),
-          },
-        ],
-      },
-    ],
-  },
-  {
     id: 'jambes',
     name: 'Jambes',
-    day: 'Samedi',
+    day: 'Jeudi',
     theme: 'orange',
     intro:
-      'Squat et Deadlift en force. Accessoires en hypertrophie. Finisher obliques. Veille de la sortie longue du dimanche : sur les semaines à grosse sortie (2h30 ou plus), garde le squat mais saute le deadlift et reste à 1-2 reps de l\'échec.',
+      'Squat et Deadlift en force. Accessoires en hypertrophie. Finisher obliques. Le jeudi, à 48 h de la sortie longue : de S9 à S15, garde le squat mais saute le deadlift et reste à 1-2 reps de l\'échec.',
     groups: [
       {
         title: 'COMPOSÉS – FORCE',
@@ -456,6 +362,100 @@ export const STRENGTH_SESSIONS: StrengthSession[] = [
             name: 'Obliques',
             scheme: '4 séries',
             weeks: w(['S1', '1 s.'], ['S2', '1 s.'], ['S3', '1 s.'], ['S4', '1 s.']),
+          },
+          {
+            id: 'chaise-roumaine',
+            name: 'Chaise roumaine',
+            scheme: '4 séries dégressives',
+            weeks: w(
+              ['S1', '5+15+5'],
+              ['S2', '5+12+5'],
+              ['S3', '5+10+5'],
+              ['S4', '5+8+5']
+            ),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'epaules',
+    name: 'Épaules',
+    day: 'Samedi',
+    theme: 'purple',
+    intro: 'Développé militaire en force. Isolation en hypertrophie. Finisher abdos.',
+    groups: [
+      {
+        title: 'ÉCHAUFFEMENT',
+        exercises: [
+          {
+            id: 'rotation-externe-poulie',
+            name: 'Rotation externe poulie (chaque bras)',
+            scheme: '3×15',
+            weeks: w(['S1', '15×4kg'], ['S2', '15×4kg'], ['S3', '15×4kg']),
+          },
+        ],
+      },
+      {
+        title: 'ÉPAULES – FORCE',
+        exercises: [
+          {
+            id: 'dev-militaire-halteres',
+            name: 'Dév. militaire haltères',
+            scheme: '5×5 | Repos 3 min | Explosif',
+            weeks: w(
+              ['S1', '5×24kg'],
+              ['S2', '5×26kg'],
+              ['S3', '5×28kg'],
+              ['S4', '5×30kg'],
+              ['S5', '5×32kg']
+            ),
+          },
+        ],
+      },
+      {
+        title: 'ÉPAULES – HYPERTROPHIE',
+        exercises: [
+          {
+            id: 'elevations-laterales-halteres',
+            name: 'Élévations latérales haltères',
+            scheme: "3×12 | Repos 1'30",
+            weeks: w(['S1', '12×10kg'], ['S2', '12×12kg'], ['S3', '12×12kg']),
+          },
+          {
+            id: 'elevations-laterales-poulie',
+            name: 'Élévations latérales poulie',
+            scheme: "3×12 | Repos 1'30",
+            weeks: w(['S1', '12×7kg'], ['S2', '12×9kg'], ['S3', '12×9kg']),
+          },
+          {
+            id: 'oiseau-halteres',
+            name: 'Oiseau haltères',
+            scheme: "3×12 | Repos 1'30",
+            weeks: w(['S1', '12×8kg'], ['S2', '12×10kg'], ['S3', '12×10kg']),
+          },
+          {
+            id: 'face-pull',
+            name: 'Face pull',
+            scheme: "3×12 | Repos 1'30",
+            weeks: w(['S1', '12×42kg'], ['S2', '12×46kg'], ['S3', '12×52kg']),
+          },
+          {
+            id: 'shrug-halteres',
+            name: 'Shrug haltères',
+            scheme: "3×12 | Repos 1'30",
+            weeks: w(['S1', '12×28kg'], ['S2', '12×30kg'], ['S3', '12×32kg']),
+          },
+        ],
+      },
+      {
+        title: 'FINISHER',
+        exercises: [
+          {
+            id: 'abdos-planche',
+            name: 'Abdos – Planche',
+            scheme: '4×1 min',
+            weeks: w(['S1', '1 min'], ['S2', '1 min'], ['S3', '1 min'], ['S4', '1 min']),
           },
           {
             id: 'chaise-roumaine',

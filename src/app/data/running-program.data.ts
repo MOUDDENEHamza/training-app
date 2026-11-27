@@ -30,7 +30,7 @@ function week(
 
 export const RUNNING_PROGRAM: RunningProgram = {
   objective:
-    "Objectif : tenir 4'30/km pendant 42,195 km (3h10). 18 semaines, 3 séances de course par semaine — lundi, mercredi, dimanche — intégrées au planning muscu/natation.",
+    "Objectif A : 3h10 (4'30/km) — Plan B : 3h15 (4'37/km). 18 semaines, 3 séances de course par semaine — lundi, mercredi, dimanche — intégrées au planning muscu/natation.",
   targetTime: '3h10',
   startYear: 2026,
   paces: [
@@ -136,7 +136,8 @@ export const RUNNING_PROGRAM: RunningProgram = {
       title: '3 – Prépa spécifique',
       period: '1er fév. → 14 mars',
       duration: '6 sem.',
-      objective: "Blocs longs à allure marathon, pic à 3h00 de sortie longue le 28 février",
+      objective:
+        'Blocs longs à allure marathon. Sortie longue maximale : 2h45 (~32 km) le 28 février. Dernière grosse sortie : 2h40 le 14 mars.',
       columns: COLUMNS,
       weeks: [
         week('S10', '1-7 févr.', '55 min EF', "6×1000 m à 3'58 récup 1'30", '2h40 EF (≈30 km)'),
@@ -152,14 +153,14 @@ export const RUNNING_PROGRAM: RunningProgram = {
           '15-21 févr.',
           '45 min EF',
           "5×1000 m à 4'00 récup 1'30",
-          '1h50 EF (≈21 km) — semaine allégée'
+          '1h50 EF (≈21 km) — semaine allégée. Option : 10 km chronométré à la place'
         ),
         week(
           'S13',
           '22-28 févr.',
           '55 min EF',
-          "1h35 [15 min EF + 2×35 min AM (4'30) récup 4' + fin EF]",
-          "3h00 [1h30 EF + 50 min AM (4'30) + fin EF] (≈35 km) — pic"
+          "1h20 [15 min EF + 2×25 min AM (4'30) récup 4' + fin EF]",
+          "2h45 [1h15 EF + 45 min AM (4'30) + 45 min EF] (≈32 km) — pic"
         ),
         week('S14', '1-7 mars', '50 min EF', "3×3000 m à 4'05 récup 3'", '2h20 EF (≈27 km)'),
         week(
@@ -204,12 +205,53 @@ export const RUNNING_PROGRAM: RunningProgram = {
     },
   ],
   raceStrategy:
-    "km 1-5 à 4'33 (retiens-toi), km 6-32 à 4'30, km 33-42 tiens ce qui reste : c'est là que la course commence.",
+    "Du km 1 au km 5, retiens-toi (4'33 pour 3h10, 4'40 pour 3h15). Tiens ensuite ton allure (4'30 ou 4'37) jusqu'au km 32. Les 10 derniers kilomètres sont là où la course se joue : ne rattrape rien avant le km 35.",
+  splitLabels: ['Objectif 3h10', 'Plan B 3h15'],
   splitTargets: [
-    { distance: '10 km', time: "45'15" },
-    { distance: '21,1 km', time: "1h35'12" },
-    { distance: '30 km', time: "2h15'15" },
-    { distance: '40 km', time: "3h00'15" },
-    { distance: '42,195 km', time: "3h10'" },
+    { distance: '10 km', time: "45'15", planBTime: "46'25" },
+    { distance: '21,1 km', time: "1h35'11", planBTime: "1h37'39" },
+    { distance: '30 km', time: "2h15'15", planBTime: "2h18'45" },
+    { distance: '40 km', time: "3h00'15", planBTime: "3h04'55" },
+    { distance: '42,195 km', time: "3h10'08", planBTime: "3h15'03" },
+  ],
+  notes: [
+    {
+      title: "Décision d'objectif : 3h10 ou 3h15 ?",
+      items: [
+        "Entre S11 et S13, regarde tes blocs à 4'30/km. S'ils sont contrôlés (fréquence cardiaque stable, tu peux dire une phrase complète à la fin, aucune gêne), garde 3h10.",
+        'Si les blocs sont difficiles, ou si tu as manqué plusieurs séances, passe à 3h15 (4\'37/km) sans te forcer.',
+        "Test optionnel en S12 (dimanche 21/2) : 10 km chronométré à la place de la sortie de 1h50. Un temps autour de 40'30 ou moins confirme que ta forme est là. Ce n'est pas un test de marathon, juste un contrôle de condition.",
+      ],
+    },
+    {
+      title: 'Foot',
+      items: [
+        "Tu joues rarement, donc il n'apparaît pas dans le plan. Si un match tombe un jour de course, il remplace le footing du lundi. Évite-le en S13, S15 et à partir de S16.",
+      ],
+    },
+    {
+      title: 'Muscu',
+      items: [
+        "Les 4 séances restent celles de l'app : 5×5 sur les mouvements principaux, 3×8-12 sur les accessoires. Jambes le jeudi, à 48h de la sortie longue : de S9 à S15, garde le squat, saute le deadlift et reste à 1-2 reps de l'échec. À partir du 15 mars (S16) : plus de charges lourdes. Semaine de course (S18) : pas de jambes. Si la fatigue monte, supprime d'abord la séance d'épaules du samedi ou une natation.",
+      ],
+    },
+    {
+      title: 'Nutrition',
+      items: [
+        "Dès 1h30 de sortie : un gel toutes les 35-40 min, avec 2 gorgées d'eau avant et après. Sur 3h, cela fait environ 4 gels. Sur le marathon, même routine, avec des gels pris aux ravitaillements ou dans ton gilet. Mêmes gels qu'à l'entraînement.",
+      ],
+    },
+    {
+      title: 'Chaussures',
+      items: [
+        "Tes Adizero Evo SL ont dépassé 700 km : prends une paire d'entraînement neuve pour les footings, séances et sorties longues. Réserve les Adios Pro 5 aux blocs AM clés (S9, S11, S13, S15) et à la course.",
+      ],
+    },
+    {
+      title: 'Semaines allégées',
+      items: [
+        "Respecte S4, S8 et S12 : ce sont elles qui absorbent le travail. Ajuste les allures à ton chrono réel si ton semi ou ton 10 km changent.",
+      ],
+    },
   ],
 };

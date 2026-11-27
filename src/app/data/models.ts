@@ -85,7 +85,15 @@ export interface RunningPhase {
 
 export interface SplitTarget {
   distance: string;
+  /** Passage time for the main goal. */
   time: string;
+  /** Passage time for the fallback goal. */
+  planBTime?: string;
+}
+
+export interface RunningNote {
+  title: string;
+  items: string[];
 }
 
 export interface RunningProgram {
@@ -98,6 +106,9 @@ export interface RunningProgram {
   phases: RunningPhase[];
   raceStrategy: string;
   splitTargets: SplitTarget[];
+  /** Goal names for the two split rows, e.g. "Objectif 3h10" and "Plan B 3h15". */
+  splitLabels: [string, string];
+  notes: RunningNote[];
 }
 
 export interface EquipmentItem {

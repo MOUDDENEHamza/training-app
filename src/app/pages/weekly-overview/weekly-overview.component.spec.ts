@@ -39,7 +39,8 @@ describe('WeeklyOverviewComponent', () => {
     expect(daysWhere((d) => !!d.strengthSessionId)).toEqual(['Lundi', 'Mardi', 'Jeudi', 'Samedi']);
     expect(daysWhere((d) => !!d.cardio?.running)).toEqual(['Lundi', 'Mercredi', 'Dimanche']);
     expect(plan.find((d) => d.day === 'Lundi')?.strengthSessionId).toBe('pecs-triceps');
-    expect(plan.find((d) => d.day === 'Samedi')?.strengthSessionId).toBe('jambes');
+    expect(plan.find((d) => d.day === 'Jeudi')?.strengthSessionId).toBe('jambes');
+    expect(plan.find((d) => d.day === 'Samedi')?.strengthSessionId).toBe('epaules');
   });
 
   it("highlights exactly today's column, matching the computed day name", () => {

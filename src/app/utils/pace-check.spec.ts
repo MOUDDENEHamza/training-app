@@ -12,6 +12,8 @@ const RUNNING_PROGRAM: RunningProgram = {
   startYear: 2026,
   paces: [],
   raceStrategy: '',
+  splitLabels: ['', ''],
+  notes: [],
   splitTargets: [
     { distance: '5 km', time: "20'35" },
     { distance: '10 km', time: "41'10" },
