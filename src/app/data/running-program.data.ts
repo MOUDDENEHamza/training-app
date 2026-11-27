@@ -1,36 +1,56 @@
-import { RunningProgram } from './models';
+import { RunningProgram, RunningWeek } from './models';
 
-/** Semi de Boulogne-Billancourt — dimanche 15 novembre 2026. */
-export const RACE_DATE = new Date(2026, 10, 15);
+/** Marathon — dimanche 4 avril 2027. */
+export const RACE_DATE = new Date(2027, 3, 4);
+
+const MONDAY = 'Séance 1 – Endurance (lundi)';
+const WEDNESDAY = 'Séance 2 – Qualité (mercredi)';
+const SUNDAY = 'Séance 3 – Sortie longue (dimanche)';
+
+const COLUMNS = [MONDAY, WEDNESDAY, SUNDAY];
+
+/** One week: easy run on Monday, quality or marathon-pace work on Wednesday, long run on Sunday. */
+function week(
+  id: string,
+  dateRange: string,
+  monday: string,
+  wednesday: string,
+  sunday: string
+): RunningWeek {
+  return {
+    id,
+    dateRange,
+    sessions: [
+      { label: MONDAY, content: monday },
+      { label: WEDNESDAY, content: wednesday },
+      { label: SUNDAY, content: sunday },
+    ],
+  };
+}
 
 export const RUNNING_PROGRAM: RunningProgram = {
   objective:
-    "Objectif : tenir 4:07/km pendant 21,1 km. Le programme se découpe en 3 phases + affûtage. 3 séances de course par semaine intégrées au planning muscu/natation.",
-  targetTime: '1h26',
+    "Objectif : tenir 4'30/km pendant 42,195 km (3h10). 18 semaines, 3 séances de course par semaine — lundi, mercredi, dimanche — intégrées au planning muscu/natation.",
+  targetTime: '3h10',
+  startYear: 2026,
   paces: [
     {
       allure: 'EF (Endurance Fondamentale)',
       minKm: "5'15–5'30",
       kmh: '10.9–11.4',
-      usage: 'Footings récupération et sorties longues lentes',
+      usage: 'Footings du lundi et sorties longues',
     },
     {
-      allure: 'Allure marathon',
-      minKm: "4'55–5'00",
-      kmh: '12.0–12.2',
-      usage: 'Blocs en sortie longue',
+      allure: 'Allure marathon (AM, cible)',
+      minKm: "4'30",
+      kmh: '13.3',
+      usage: 'Blocs du mercredi et de la sortie longue',
     },
     {
       allure: 'Seuil',
-      minKm: "4'05–4'15",
-      kmh: '14.1–14.6',
-      usage: 'Séances seuil et tempo',
-    },
-    {
-      allure: 'Allure semi (cible)',
-      minKm: "4'05–4'10",
-      kmh: '14.4–14.6',
-      usage: 'Séances spécifiques et course',
+      minKm: "4'10–4'15",
+      kmh: '14.1–14.4',
+      usage: 'Séances seuil du mercredi',
     },
     {
       allure: 'Fractionné 10 km',
@@ -39,259 +59,157 @@ export const RUNNING_PROGRAM: RunningProgram = {
       usage: 'Fractionné court et moyen',
     },
     {
-      allure: 'VMA',
-      minKm: "3'25–3'35",
-      kmh: '16.8–17.5',
-      usage: '200-400m rapides',
+      allure: 'Allure rapide',
+      minKm: "3'45–3'50",
+      kmh: '15.7–16.0',
+      usage: '400 m et lignes droites',
     },
   ],
   phases: [
     {
-      id: 'base-aerobie',
+      id: 'marathon-base-aerobie',
       title: '1 – Base aérobie',
-      period: 'Mi-juin → mi-juillet',
+      period: '30 nov. → 27 déc.',
       duration: '4 sem.',
-      objective: "Consolider le volume, sortie longue jusqu'à 1h20",
-      columns: ['Séance 1 – Endurance (lundi)', 'Séance 2 – Qualité (mercredi/jeudi)', 'Séance 3 – Sortie longue (vendredi/samedi)'],
+      objective: "Récupérer du semi, reconstruire le volume, sortie longue jusqu'à 1h45",
+      columns: COLUMNS,
       weeks: [
-        {
-          id: 'S1',
-          dateRange: '15-21 juin',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '40 min EF' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "6×3 min allure 10 km (3'58) récup 2'" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h00 EF' },
-          ],
-        },
-        {
-          id: 'S2',
-          dateRange: '22-28 juin',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '45 min EF' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "4×8 min seuil (4'10) récup 3'" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h10 EF' },
-          ],
-        },
-        {
-          id: 'S3',
-          dateRange: '29 juin-5 juil.',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '45 min EF + 6 lignes droites' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "8×400 m à 3'55 récup 1'30" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h15 EF' },
-          ],
-        },
-        {
-          id: 'S4',
-          dateRange: '6-12 juil.',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '40 min EF' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "2×15 min seuil (4'10) récup 4'" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h20 EF' },
-          ],
-        },
+        week('S1', '30 nov.-6 déc.', '40 min EF', "5×1000 m à 4'05 récup 2'", '1h15 EF (≈14 km)'),
+        week('S2', '7-13 déc.', '45 min EF', "4×8 min seuil (4'12) récup 2'30", '1h30 EF (≈17 km)'),
+        week(
+          'S3',
+          '14-20 déc.',
+          '45 min EF + 6 lignes droites',
+          "1h10 [15 min EF + 2×15 min AM (4'30) récup 3' + fin EF]",
+          '1h45 EF (≈20 km)'
+        ),
+        week(
+          'S4',
+          '21-27 déc.',
+          '40 min EF',
+          "6×3 min à 4'00 récup 2'",
+          '1h20 EF (≈15 km) — semaine allégée'
+        ),
       ],
     },
     {
-      id: 'developpement',
+      id: 'marathon-developpement',
       title: '2 – Développement',
-      period: 'Mi-juillet → mi-août',
-      duration: '4 sem.',
-      objective: 'Monter le volume, intro seuil, sortie longue 1h30-1h40',
-      columns: ['Séance 1 – Endurance (lundi)', 'Séance 2 – Qualité (mercredi/jeudi)', 'Séance 3 – Sortie longue (vendredi/samedi)'],
+      period: '28 déc. → 31 janv.',
+      duration: '5 sem.',
+      objective: "Monter le volume, introduire l'allure marathon, sortie longue jusqu'à 2h30",
+      columns: COLUMNS,
       weeks: [
-        {
-          id: 'S5',
-          dateRange: '13-19 juil.',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '50 min EF' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "5×1000 m à 4'00 récup 1'30" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h25 EF' },
-          ],
-        },
-        {
-          id: 'S6',
-          dateRange: '20-26 juil.',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '50 min EF' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "3×20 min seuil (4'10) récup 4'" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h30 [1h10 EF + 20 min AM + fin EF]' },
-          ],
-        },
-        {
-          id: 'S7',
-          dateRange: '27 juil.-2 août',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '55 min EF' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "3×2000 m à 4'00 récup 2'" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h35 EF' },
-          ],
-        },
-        {
-          id: 'S8',
-          dateRange: '3-9 août',
-          sessions: [
-            { label: 'Séance 1 – Endurance (lundi)', content: '50 min EF' },
-            { label: 'Séance 2 – Qualité (mercredi/jeudi)', content: "2×25 min seuil (4'10) récup 4'" },
-            { label: 'Séance 3 – Sortie longue (vendredi/samedi)', content: '1h40 [1h10 EF + 30 min AM + fin EF]' },
-          ],
-        },
+        week('S5', '28 déc.-3 janv.', '50 min EF', "3×2000 m à 4'02 récup 2'30", '2h00 EF (≈22 km)'),
+        week(
+          'S6',
+          '4-10 janv.',
+          '50 min EF',
+          "1h15 [15 min EF + 2×20 min AM (4'30) récup 3' + fin EF]",
+          '2h10 EF (≈24 km)'
+        ),
+        week(
+          'S7',
+          '11-17 janv.',
+          '55 min EF',
+          "3×12 min seuil (4'12) récup 3'",
+          '2h20 EF (≈26 km), derniers 20 min en AM'
+        ),
+        week(
+          'S8',
+          '18-24 janv.',
+          '40 min EF',
+          "8×400 m à 3'50 récup 1'15",
+          '1h40 EF (≈19 km) — semaine allégée'
+        ),
+        week(
+          'S9',
+          '25-31 janv.',
+          '55 min EF',
+          "1h20 [15 min EF + 3×15 min AM (4'30) récup 3' + fin EF]",
+          '2h30 EF (≈28 km)'
+        ),
       ],
     },
     {
-      id: 'prepa-specifique',
+      id: 'marathon-prepa-specifique',
       title: '3 – Prépa spécifique',
-      period: 'Mi-août → fin octobre',
-      duration: '10 sem.',
-      objective: "Fractionné long, blocs à allure semi, sortie longue jusqu'à 2h. Passer à 4 séances/semaine si possible (réduire muscu à 3 séances).",
-      columns: ['S1 – Endurance', 'S2 – Qualité', 'S3 – Spécifique semi', 'Sortie longue'],
+      period: '1er fév. → 14 mars',
+      duration: '6 sem.',
+      objective: "Blocs longs à allure marathon, pic à 3h00 de sortie longue le 28 février",
+      columns: COLUMNS,
       weeks: [
-        {
-          id: 'S9',
-          dateRange: '10-16 août',
-          sessions: [
-            { label: 'S1 – Endurance', content: '50 min EF' },
-            { label: 'S2 – Qualité', content: "6×1000 m à 3'58 récup 1'30" },
-            { label: 'S3 – Spécifique semi', content: "5 km allure semi (4'07) – test" },
-            { label: 'Sortie longue', content: '1h45 EF' },
-          ],
-        },
-        {
-          id: 'S10',
-          dateRange: '17-23 août',
-          sessions: [
-            { label: 'S1 – Endurance', content: '55 min EF' },
-            { label: 'S2 – Qualité', content: "4×2000 m à 4'00 récup 2'" },
-            { label: 'S3 – Spécifique semi', content: "2×4 km à 4'07 récup 4'" },
-            { label: 'Sortie longue', content: '1h50 [1h20 EF + 30 min AM]' },
-          ],
-        },
-        {
-          id: 'S11',
-          dateRange: '24-30 août',
-          sessions: [
-            { label: 'S1 – Endurance', content: '55 min EF' },
-            { label: 'S2 – Qualité', content: "10×400 m à 3'50 récup 1'" },
-            { label: 'S3 – Spécifique semi', content: "3×3 km à 4'07 récup 3'" },
-            { label: 'Sortie longue', content: '1h55 EF' },
-          ],
-        },
-        {
-          id: 'S12',
-          dateRange: '31 août-6 sept.',
-          sessions: [
-            { label: 'S1 – Endurance', content: '50 min EF' },
-            { label: 'S2 – Qualité', content: "5×2000 m à 4'00 récup 2'" },
-            { label: 'S3 – Spécifique semi', content: "2×5 km à 4'07 récup 5'" },
-            { label: 'Sortie longue', content: '2h00 [1h30 EF + 30 min AM]' },
-          ],
-        },
-        {
-          id: 'S13',
-          dateRange: '7-13 sept.',
-          sessions: [
-            { label: 'S1 – Endurance', content: '55 min EF' },
-            { label: 'S2 – Qualité', content: "4×3000 m à 4'00 récup 3'" },
-            { label: 'S3 – Spécifique semi', content: "10 km allure semi (4'07) – test" },
-            { label: 'Sortie longue', content: '1h45 EF' },
-          ],
-        },
-        {
-          id: 'S14',
-          dateRange: '14-20 sept.',
-          sessions: [
-            { label: 'S1 – Endurance', content: '50 min EF' },
-            { label: 'S2 – Qualité', content: "12×400 m à 3'50 récup 1'" },
-            { label: 'S3 – Spécifique semi', content: "3×4 km à 4'07 récup 4'" },
-            { label: 'Sortie longue', content: '2h00 [1h30 EF + 30 min AM]' },
-          ],
-        },
-        {
-          id: 'S15',
-          dateRange: '21-27 sept.',
-          sessions: [
-            { label: 'S1 – Endurance', content: '55 min EF' },
-            { label: 'S2 – Qualité', content: "3×3000 m à 3'58 récup 3'" },
-            { label: 'S3 – Spécifique semi', content: "15 km allure semi (4'07–4'10)" },
-            { label: 'Sortie longue', content: '1h50 EF' },
-          ],
-        },
-        {
-          id: 'S16',
-          dateRange: '28 sept.-4 oct.',
-          sessions: [
-            { label: 'S1 – Endurance', content: '50 min EF' },
-            { label: 'S2 – Qualité', content: "6×1000 m à 3'55 récup 1'30" },
-            { label: 'S3 – Spécifique semi', content: "2×6 km à 4'05 récup 5'" },
-            { label: 'Sortie longue', content: '2h00 [1h20 EF + 40 min AM]' },
-          ],
-        },
-        {
-          id: 'S17',
-          dateRange: '5-11 oct.',
-          sessions: [
-            { label: 'S1 – Endurance', content: '55 min EF' },
-            { label: 'S2 – Qualité', content: "4×2000 m à 3'58 récup 2'" },
-            { label: 'S3 – Spécifique semi', content: "18 km allure semi (4'07–4'10)" },
-            { label: 'Sortie longue', content: '1h45 EF' },
-          ],
-        },
-        {
-          id: 'S18',
-          dateRange: '12-18 oct.',
-          sessions: [
-            { label: 'S1 – Endurance', content: '50 min EF' },
-            { label: 'S2 – Qualité', content: "8×400 m à 3'45 récup 1'30" },
-            { label: 'S3 – Spécifique semi', content: "2×7 km à 4'05 récup 5'" },
-            { label: 'Sortie longue', content: '1h50 [1h20 EF + 30 min AM]' },
-          ],
-        },
+        week('S10', '1-7 févr.', '55 min EF', "6×1000 m à 3'58 récup 1'30", '2h40 EF (≈30 km)'),
+        week(
+          'S11',
+          '8-14 févr.',
+          '55 min EF',
+          "1h30 [15 min EF + 2×30 min AM (4'30) récup 5' + fin EF]",
+          "2h30 [1h EF + 2×20 min AM (4'30) récup 5' + 45 min EF] (≈30 km)"
+        ),
+        week(
+          'S12',
+          '15-21 févr.',
+          '45 min EF',
+          "5×1000 m à 4'00 récup 1'30",
+          '1h50 EF (≈21 km) — semaine allégée'
+        ),
+        week(
+          'S13',
+          '22-28 févr.',
+          '55 min EF',
+          "1h35 [15 min EF + 2×35 min AM (4'30) récup 4' + fin EF]",
+          "3h00 [1h30 EF + 50 min AM (4'30) + fin EF] (≈35 km) — pic"
+        ),
+        week('S14', '1-7 mars', '50 min EF', "3×3000 m à 4'05 récup 3'", '2h20 EF (≈27 km)'),
+        week(
+          'S15',
+          '8-14 mars',
+          '55 min EF',
+          "1h20 [15 min EF + 2×25 min AM (4'30) récup 4' + fin EF]",
+          "2h40 [1h EF + 60 min AM (4'30) + 40 min EF] (≈32 km) — dernière grosse sortie"
+        ),
       ],
     },
     {
-      id: 'affutage',
+      id: 'marathon-affutage',
       title: '4 – Affûtage',
-      period: '3 semaines avant le semi',
+      period: '15 mars → 4 avril',
       duration: '3 sem.',
-      objective: 'Réduire le volume de 30-40%, maintenir l\'intensité. Arriver frais le jour J.',
-      columns: ['Séance 1', 'Séance 2', 'Séance 3'],
+      objective: "Réduire le volume, garder l'intensité, arriver frais le jour J",
+      columns: COLUMNS,
       weeks: [
-        {
-          id: 'S19',
-          dateRange: '19-25 oct. (J-3 sem.)',
-          sessions: [
-            { label: 'Séance 1', content: '45 min EF' },
-            { label: 'Séance 2', content: "3×2000 m à 4'00 récup 2'" },
-            { label: 'Séance 3', content: '1h30 [1h EF + 20 min AM]' },
-          ],
-        },
-        {
-          id: 'S20',
-          dateRange: '26 oct.-1 nov. (J-2 sem.)',
-          sessions: [
-            { label: 'Séance 1', content: '40 min EF' },
-            { label: 'Séance 2', content: "6×400 m à 3'50 récup 1'30" },
-            { label: 'Séance 3', content: '1h15 EF' },
-          ],
-        },
-        {
-          id: 'S21',
-          dateRange: '2-8 nov. (J-1 sem.)',
-          sessions: [
-            { label: 'Séance 1', content: '30 min EF souple' },
-            { label: 'Séance 2', content: "20 min footing + 4×400 m à 4'07 récup 1'30" },
-            { label: 'Séance 3', content: 'Dernière sortie facile — SEMI dimanche 15 nov.' },
-          ],
-        },
+        week(
+          'S16',
+          '15-21 mars (J-3 sem.)',
+          '45 min EF',
+          "5×1000 m à 4'00 récup 1'30",
+          '2h00 EF (≈23 km)'
+        ),
+        week(
+          'S17',
+          '22-28 mars (J-2 sem.)',
+          '40 min EF',
+          "3×2000 m à 4'02 récup 2'30",
+          "1h20 [dont 3×10 min AM (4'30)] (≈15 km)"
+        ),
+        week(
+          'S18',
+          '29 mars-4 avril (semaine de course)',
+          '40 min EF',
+          "30 min EF + 4×400 m à 4'00 récup 1'30",
+          'MARATHON — dimanche 4 avril'
+        ),
       ],
     },
   ],
   raceStrategy:
-    "km 1-3 à 4'10 (retiens-toi), km 4-15 à 4'07, km 16-19 maintiens, km 20-21 tout donner.",
+    "km 1-5 à 4'33 (retiens-toi), km 6-32 à 4'30, km 33-42 tiens ce qui reste : c'est là que la course commence.",
   splitTargets: [
-    { distance: '5 km', time: "20'35" },
-    { distance: '10 km', time: "41'10" },
-    { distance: '15 km', time: "1h01'45" },
-    { distance: '18 km', time: "1h14'06" },
+    { distance: '10 km', time: "45'15" },
+    { distance: '21,1 km', time: "1h35'12" },
+    { distance: '30 km', time: "2h15'15" },
+    { distance: '40 km', time: "3h00'15" },
+    { distance: '42,195 km', time: "3h10'" },
   ],
 };

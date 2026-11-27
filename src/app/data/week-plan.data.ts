@@ -1,17 +1,18 @@
 import { WeekDay } from './models';
 
 /**
- * Marathon block (3 runs a week): Wednesday quality, Friday marathon-pace, Sunday long run.
+ * Marathon block: strength Mon/Tue/Thu/Sat, runs Mon/Wed/Sun, swimming Wed/Fri.
  *
- * Legs sit on Monday: the day after the long run, 48 h before Wednesday's quality session.
- * Thursday and Saturday carry upper body only, so Friday's and Sunday's runs start on fresh legs.
+ * Monday's run is an easy recovery run after the long run, Wednesday carries the quality work,
+ * Sunday is the long run. Saturday legs sit right before it, so the legs session spares the
+ * deadlift on heavy long-run weeks (see its intro).
  */
 export const WEEK_PLAN: WeekDay[] = [
   {
     day: 'Lundi',
-    strengthSessionId: 'jambes',
-    strengthLabel: 'Jambes',
-    cardio: null,
+    strengthSessionId: 'pecs-triceps',
+    strengthLabel: 'Pecs + Triceps',
+    cardio: { label: 'Course – footing EF', running: true, swimming: false },
   },
   {
     day: 'Mardi',
@@ -24,7 +25,7 @@ export const WEEK_PLAN: WeekDay[] = [
     strengthSessionId: null,
     strengthLabel: null,
     cardio: {
-      label: 'Course – qualité (fractionné/seuil) + Natation',
+      label: 'Course – qualité / allure marathon + Natation',
       running: true,
       swimming: true,
     },
@@ -39,16 +40,12 @@ export const WEEK_PLAN: WeekDay[] = [
     day: 'Vendredi',
     strengthSessionId: null,
     strengthLabel: null,
-    cardio: {
-      label: 'Course – allure marathon + Natation',
-      running: true,
-      swimming: true,
-    },
+    cardio: { label: 'Natation', running: false, swimming: true },
   },
   {
     day: 'Samedi',
-    strengthSessionId: 'pecs-triceps',
-    strengthLabel: 'Pecs + Triceps',
+    strengthSessionId: 'jambes',
+    strengthLabel: 'Jambes',
     cardio: null,
   },
   {

@@ -90,7 +90,10 @@ export interface SplitTarget {
 
 export interface RunningProgram {
   objective: string;
+  /** The race-distance goal, in the notation `parseRaceTime` reads (e.g. 3h10). */
   targetTime: string;
+  /** Calendar year of the first week; later weeks roll over to the next year on their own. */
+  startYear: number;
   paces: PaceRow[];
   phases: RunningPhase[];
   raceStrategy: string;

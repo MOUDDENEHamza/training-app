@@ -1,6 +1,6 @@
 <div class="page">
   <a class="back-link" routerLink="/">← Retour au programme</a>
-  <h1><app-icon name="running" [size]="22" /> Semi-marathon</h1>
+  <h1><app-icon name="running" [size]="22" /> Marathon</h1>
   <p class="subtitle">{{ program.objective }}</p>
 
   <div class="stats-row">
@@ -22,7 +22,7 @@
       <span class="stat-tile__icon"><app-icon name="calendar" [size]="16" /></span>
       <div>
         <div class="stat-tile__value">{{ daysToRace }}</div>
-        <div class="stat-tile__label">jours avant le semi</div>
+        <div class="stat-tile__label">jours avant le marathon</div>
       </div>
     </div>
     @if (latestCheck(); as check) {

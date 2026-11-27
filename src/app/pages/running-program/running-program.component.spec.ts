@@ -57,13 +57,13 @@ describe('RunningProgramComponent', () => {
     tabs[0].click();
     fixture.detectChanges();
 
-    // Phase 1 / S1 / séance 2 is "6×3 min allure 10 km (3'58) récup 2'" → 6 repetitions.
+    // Phase 1 / S1 / séance 2 is "5×1000 m à 4'05 récup 2'" → 5 repetitions.
     // Scoped to the table: the Semaine en cours card reuses the same classes above it.
     const trigger: HTMLButtonElement = fixture.nativeElement.querySelector(
       '.weeks-table button.cell-session'
     );
-    expect(trigger.textContent).toContain('6×3 min');
-    expect(trigger.textContent).toContain('0/6');
+    expect(trigger.textContent).toContain('5×1000 m');
+    expect(trigger.textContent).toContain('0/5');
 
     trigger.click();
     fixture.detectChanges();
@@ -89,7 +89,7 @@ describe('RunningProgramComponent', () => {
     fixture.nativeElement.querySelector('.weeks-table button.cell-session').click();
     fixture.detectChanges();
 
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 5; i++) {
       fixture.nativeElement.querySelector('.sheet__primary').click();
       fixture.detectChanges();
     }

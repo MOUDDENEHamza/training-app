@@ -6,102 +6,96 @@ function w(...pairs: [string, string][]) {
 
 export const STRENGTH_SESSIONS: StrengthSession[] = [
   {
-    id: 'jambes',
-    name: 'Jambes',
+    id: 'pecs-triceps',
+    name: 'Pecs + Triceps',
     day: 'Lundi',
-    theme: 'orange',
+    theme: 'red',
     intro:
-      'Squat et Deadlift en force. Accessoires en hypertrophie. Finisher obliques. Le lundi, lendemain de la sortie longue : après une sortie de 2h30 ou plus, garde le squat mais saute le deadlift.',
+      'Mouvements principaux en 5×5 lourd. Accessoires en 3×8-12. Finisher abdos.',
     groups: [
       {
-        title: 'COMPOSÉS – FORCE',
+        title: 'PECS – FORCE',
         exercises: [
           {
-            id: 'squat-barre',
-            name: 'Squat barre',
-            scheme:
-              '5×5 | Repos 4 min | Explosif montée (progression semaine à semaine)',
+            id: 'dev-couche-barre',
+            name: 'Dév. couché barre',
+            scheme: "5×5 | Repos 3-4 min | Tempo explosif (charge ≈ 85% max)",
             weeks: w(
-              ['S1', '5×80kg'],
-              ['S2', '5×82.5kg'],
-              ['S3', '5×85kg'],
-              ['S4', '5×87.5kg'],
-              ['S5', '5×90kg']
+              ['S1', '5×65kg'],
+              ['S2', '5×70kg'],
+              ['S3', '5×75kg'],
+              ['S4', '5×80kg'],
+              ['S5', '5×85kg']
             ),
           },
           {
-            id: 'deadlift-barre',
-            name: 'Deadlift barre',
-            scheme: '4×4 | Repos 4 min',
-            weeks: w(['S1', '4×80kg'], ['S2', '4×85kg'], ['S3', '4×87.5kg'], ['S4', '4×90kg']),
+            id: 'dev-incline-barre',
+            name: 'Dév. incliné barre',
+            scheme: '5×5 | Repos 3 min',
+            weeks: w(
+              ['S1', '5×50kg'],
+              ['S2', '5×55kg'],
+              ['S3', '5×60kg'],
+              ['S4', '5×65kg'],
+              ['S5', '5×70kg']
+            ),
           },
         ],
       },
       {
-        title: 'UNILATÉRAL / FONCTIONNEL',
+        title: 'PECS – HYPERTROPHIE',
         exercises: [
           {
-            id: 'fentes-halteres',
-            name: 'Fentes haltères (ch. jambe)',
-            scheme: '3×10 | Repos 2 min',
-            weeks: w(['S1', '10×16kg'], ['S2', '10×18kg'], ['S3', '10×20kg']),
+            id: 'dev-couche-halteres',
+            name: 'Dév. couché haltères',
+            scheme: "3×10 | Repos 1'30",
+            weeks: w(['S1', '10×20kg'], ['S2', '10×22kg'], ['S3', '10×24kg']),
           },
           {
-            id: 'split-squat-bulgare',
-            name: 'Split squat bulgare (ch. jambe)',
-            scheme: '3×8 | Repos 2 min',
-            weeks: w(['S1', '8×12kg'], ['S2', '8×14kg'], ['S3', '8×16kg']),
+            id: 'ecartes-poulie-moyenne',
+            name: 'Écartés poulie moyenne',
+            scheme: "3×12 | Repos 1'30",
+            weeks: w(['S1', '12×18kg'], ['S2', '12×20kg'], ['S3', '12×23kg']),
+          },
+          {
+            id: 'butterfly-poulie',
+            name: 'Butterfly poulie',
+            scheme: "3×10 | Repos 1'30",
+            weeks: w(['S1', '10×80kg'], ['S2', '10×86kg'], ['S3', '10×93kg']),
           },
         ],
       },
       {
-        title: 'FESSIERS',
+        title: 'TRICEPS – FORCE',
         exercises: [
           {
-            id: 'hip-thrust-barre',
-            name: 'Hip thrust barre',
-            scheme: '4×8 | Repos 2 min',
-            weeks: w(['S1', '8×60kg'], ['S2', '8×65kg'], ['S3', '8×70kg'], ['S4', '8×75kg']),
+            id: 'dev-couche-serre-barre',
+            name: 'Dév. couché serré barre',
+            scheme: '5×5 | Repos 3 min',
+            weeks: w(
+              ['S1', '5×50kg'],
+              ['S2', '5×55kg'],
+              ['S3', '5×60kg'],
+              ['S4', '5×65kg'],
+              ['S5', '5×70kg']
+            ),
           },
         ],
       },
       {
-        title: 'ISCHIO / MOLLETS',
+        title: 'TRICEPS – HYPERTROPHIE',
         exercises: [
           {
-            id: 'prone-leg-curl-machine',
-            name: 'Prone leg curl machine',
-            scheme: '3×12',
-            weeks: w(['S1', '12×36kg'], ['S2', '12×42kg'], ['S3', '12×46kg']),
+            id: 'extension-poulie-haute-corde',
+            name: 'Extension poulie haute corde',
+            scheme: "3×10 | Repos 1'30",
+            weeks: w(['S1', '10×42kg'], ['S2', '10×46kg'], ['S3', '10×50kg']),
           },
           {
-            id: 'extension-mollets-debout',
-            name: 'Extension mollets debout',
-            scheme: '3×15',
-            weeks: w(['S1', '15×60kg'], ['S2', '15×70kg'], ['S3', '15×80kg']),
-          },
-          {
-            id: 'extension-mollets-assis',
-            name: 'Extension mollets assis',
-            scheme: '3×15',
-            weeks: w(['S1', '15×25kg'], ['S2', '15×30kg'], ['S3', '15×35kg']),
-          },
-        ],
-      },
-      {
-        title: 'STABILITÉ',
-        exercises: [
-          {
-            id: 'hip-abduction-machine',
-            name: 'Hip abduction machine',
-            scheme: '3×12',
-            weeks: w(['S1', '12×32kg'], ['S2', '12×36kg'], ['S3', '12×42kg']),
-          },
-          {
-            id: 'hip-adduction-machine',
-            name: 'Hip adduction machine',
-            scheme: '3×12',
-            weeks: w(['S1', '12×32kg'], ['S2', '12×36kg'], ['S3', '12×42kg']),
+            id: 'dips-poids-de-corps',
+            name: 'Dips poids de corps',
+            scheme: "3×10 | Repos 1'30",
+            weeks: w(['S1', '10 reps'], ['S2', '10 reps'], ['S3', '10 reps']),
           },
         ],
       },
@@ -109,10 +103,10 @@ export const STRENGTH_SESSIONS: StrengthSession[] = [
         title: 'FINISHER',
         exercises: [
           {
-            id: 'obliques',
-            name: 'Obliques',
-            scheme: '4 séries',
-            weeks: w(['S1', '1 s.'], ['S2', '1 s.'], ['S3', '1 s.'], ['S4', '1 s.']),
+            id: 'abdos-planche',
+            name: 'Abdos – Planche',
+            scheme: '4×1 min',
+            weeks: w(['S1', '1 min'], ['S2', '1 min'], ['S3', '1 min'], ['S4', '1 min']),
           },
           {
             id: 'chaise-roumaine',
@@ -355,96 +349,102 @@ export const STRENGTH_SESSIONS: StrengthSession[] = [
     ],
   },
   {
-    id: 'pecs-triceps',
-    name: 'Pecs + Triceps',
+    id: 'jambes',
+    name: 'Jambes',
     day: 'Samedi',
-    theme: 'red',
+    theme: 'orange',
     intro:
-      'Mouvements principaux en 5×5 lourd. Accessoires en 3×8-12. Finisher abdos.',
+      'Squat et Deadlift en force. Accessoires en hypertrophie. Finisher obliques. Veille de la sortie longue du dimanche : sur les semaines à grosse sortie (2h30 ou plus), garde le squat mais saute le deadlift et reste à 1-2 reps de l\'échec.',
     groups: [
       {
-        title: 'PECS – FORCE',
+        title: 'COMPOSÉS – FORCE',
         exercises: [
           {
-            id: 'dev-couche-barre',
-            name: 'Dév. couché barre',
-            scheme: "5×5 | Repos 3-4 min | Tempo explosif (charge ≈ 85% max)",
+            id: 'squat-barre',
+            name: 'Squat barre',
+            scheme:
+              '5×5 | Repos 4 min | Explosif montée (progression semaine à semaine)',
             weeks: w(
-              ['S1', '5×65kg'],
-              ['S2', '5×70kg'],
-              ['S3', '5×75kg'],
-              ['S4', '5×80kg'],
-              ['S5', '5×85kg']
+              ['S1', '5×80kg'],
+              ['S2', '5×82.5kg'],
+              ['S3', '5×85kg'],
+              ['S4', '5×87.5kg'],
+              ['S5', '5×90kg']
             ),
           },
           {
-            id: 'dev-incline-barre',
-            name: 'Dév. incliné barre',
-            scheme: '5×5 | Repos 3 min',
-            weeks: w(
-              ['S1', '5×50kg'],
-              ['S2', '5×55kg'],
-              ['S3', '5×60kg'],
-              ['S4', '5×65kg'],
-              ['S5', '5×70kg']
-            ),
+            id: 'deadlift-barre',
+            name: 'Deadlift barre',
+            scheme: '4×4 | Repos 4 min',
+            weeks: w(['S1', '4×80kg'], ['S2', '4×85kg'], ['S3', '4×87.5kg'], ['S4', '4×90kg']),
           },
         ],
       },
       {
-        title: 'PECS – HYPERTROPHIE',
+        title: 'UNILATÉRAL / FONCTIONNEL',
         exercises: [
           {
-            id: 'dev-couche-halteres',
-            name: 'Dév. couché haltères',
-            scheme: "3×10 | Repos 1'30",
-            weeks: w(['S1', '10×20kg'], ['S2', '10×22kg'], ['S3', '10×24kg']),
+            id: 'fentes-halteres',
+            name: 'Fentes haltères (ch. jambe)',
+            scheme: '3×10 | Repos 2 min',
+            weeks: w(['S1', '10×16kg'], ['S2', '10×18kg'], ['S3', '10×20kg']),
           },
           {
-            id: 'ecartes-poulie-moyenne',
-            name: 'Écartés poulie moyenne',
-            scheme: "3×12 | Repos 1'30",
-            weeks: w(['S1', '12×18kg'], ['S2', '12×20kg'], ['S3', '12×23kg']),
-          },
-          {
-            id: 'butterfly-poulie',
-            name: 'Butterfly poulie',
-            scheme: "3×10 | Repos 1'30",
-            weeks: w(['S1', '10×80kg'], ['S2', '10×86kg'], ['S3', '10×93kg']),
+            id: 'split-squat-bulgare',
+            name: 'Split squat bulgare (ch. jambe)',
+            scheme: '3×8 | Repos 2 min',
+            weeks: w(['S1', '8×12kg'], ['S2', '8×14kg'], ['S3', '8×16kg']),
           },
         ],
       },
       {
-        title: 'TRICEPS – FORCE',
+        title: 'FESSIERS',
         exercises: [
           {
-            id: 'dev-couche-serre-barre',
-            name: 'Dév. couché serré barre',
-            scheme: '5×5 | Repos 3 min',
-            weeks: w(
-              ['S1', '5×50kg'],
-              ['S2', '5×55kg'],
-              ['S3', '5×60kg'],
-              ['S4', '5×65kg'],
-              ['S5', '5×70kg']
-            ),
+            id: 'hip-thrust-barre',
+            name: 'Hip thrust barre',
+            scheme: '4×8 | Repos 2 min',
+            weeks: w(['S1', '8×60kg'], ['S2', '8×65kg'], ['S3', '8×70kg'], ['S4', '8×75kg']),
           },
         ],
       },
       {
-        title: 'TRICEPS – HYPERTROPHIE',
+        title: 'ISCHIO / MOLLETS',
         exercises: [
           {
-            id: 'extension-poulie-haute-corde',
-            name: 'Extension poulie haute corde',
-            scheme: "3×10 | Repos 1'30",
-            weeks: w(['S1', '10×42kg'], ['S2', '10×46kg'], ['S3', '10×50kg']),
+            id: 'prone-leg-curl-machine',
+            name: 'Prone leg curl machine',
+            scheme: '3×12',
+            weeks: w(['S1', '12×36kg'], ['S2', '12×42kg'], ['S3', '12×46kg']),
           },
           {
-            id: 'dips-poids-de-corps',
-            name: 'Dips poids de corps',
-            scheme: "3×10 | Repos 1'30",
-            weeks: w(['S1', '10 reps'], ['S2', '10 reps'], ['S3', '10 reps']),
+            id: 'extension-mollets-debout',
+            name: 'Extension mollets debout',
+            scheme: '3×15',
+            weeks: w(['S1', '15×60kg'], ['S2', '15×70kg'], ['S3', '15×80kg']),
+          },
+          {
+            id: 'extension-mollets-assis',
+            name: 'Extension mollets assis',
+            scheme: '3×15',
+            weeks: w(['S1', '15×25kg'], ['S2', '15×30kg'], ['S3', '15×35kg']),
+          },
+        ],
+      },
+      {
+        title: 'STABILITÉ',
+        exercises: [
+          {
+            id: 'hip-abduction-machine',
+            name: 'Hip abduction machine',
+            scheme: '3×12',
+            weeks: w(['S1', '12×32kg'], ['S2', '12×36kg'], ['S3', '12×42kg']),
+          },
+          {
+            id: 'hip-adduction-machine',
+            name: 'Hip adduction machine',
+            scheme: '3×12',
+            weeks: w(['S1', '12×32kg'], ['S2', '12×36kg'], ['S3', '12×42kg']),
           },
         ],
       },
@@ -452,10 +452,10 @@ export const STRENGTH_SESSIONS: StrengthSession[] = [
         title: 'FINISHER',
         exercises: [
           {
-            id: 'abdos-planche',
-            name: 'Abdos – Planche',
-            scheme: '4×1 min',
-            weeks: w(['S1', '1 min'], ['S2', '1 min'], ['S3', '1 min'], ['S4', '1 min']),
+            id: 'obliques',
+            name: 'Obliques',
+            scheme: '4 séries',
+            weeks: w(['S1', '1 s.'], ['S2', '1 s.'], ['S3', '1 s.'], ['S4', '1 s.']),
           },
           {
             id: 'chaise-roumaine',

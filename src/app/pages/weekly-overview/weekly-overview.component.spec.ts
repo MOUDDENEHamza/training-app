@@ -28,19 +28,18 @@ describe('WeeklyOverviewComponent', () => {
     expect(links.map((a) => a.getAttribute('href'))).toContain('/strength/jambes');
   });
 
-  it('keeps legs and running apart: no leg session on a run day or the day before one', () => {
+  it('schedules strength Mon/Tue/Thu/Sat and runs Mon/Wed/Sun', () => {
     const fixture = TestBed.createComponent(WeeklyOverviewComponent);
     fixture.detectChanges();
 
     const plan = fixture.componentInstance.weekPlan;
-    plan.forEach((day, i) => {
-      if (day.strengthSessionId !== 'jambes') {
-        return;
-      }
-      const next = plan[(i + 1) % 7];
-      expect(day.cardio?.running).withContext(`${day.day} runs`).toBeFalsy();
-      expect(next.cardio?.running).withContext(`${next.day} runs`).toBeFalsy();
-    });
+    const daysWhere = (predicate: (d: (typeof plan)[number]) => boolean) =>
+      plan.filter(predicate).map((d) => d.day);
+
+    expect(daysWhere((d) => !!d.strengthSessionId)).toEqual(['Lundi', 'Mardi', 'Jeudi', 'Samedi']);
+    expect(daysWhere((d) => !!d.cardio?.running)).toEqual(['Lundi', 'Mercredi', 'Dimanche']);
+    expect(plan.find((d) => d.day === 'Lundi')?.strengthSessionId).toBe('pecs-triceps');
+    expect(plan.find((d) => d.day === 'Samedi')?.strengthSessionId).toBe('jambes');
   });
 
   it("highlights exactly today's column, matching the computed day name", () => {

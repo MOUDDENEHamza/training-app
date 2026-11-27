@@ -1,6 +1,16 @@
 import { RunningProgram, SwimmingProgram } from '../data/models';
 
 const MONTH_NUMBERS: Record<string, number> = {
+  janvier: 1,
+  janv: 1,
+  fevrier: 2,
+  février: 2,
+  fevr: 2,
+  févr: 2,
+  mars: 3,
+  avril: 4,
+  avr: 4,
+  mai: 5,
   juin: 6,
   juillet: 7,
   juil: 7,
@@ -31,7 +41,10 @@ function atMidnight(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
-/** Parses a French date-range label like "16-22 juin" or "30 juin-6 juil." into calendar dates. */
+/**
+ * Parses a French date-range label like "16-22 juin", "30 juin-6 juil." or "28 déc.-3 janv." into
+ * calendar dates. `year` is the year the range starts in.
+ */
 export function parseRunningWeekRange(
   raw: string,
   year: number
@@ -46,7 +59,8 @@ export function parseRunningWeekRange(
     if (m1 == null || m2 == null) return null;
     return {
       start: new Date(year, m1 - 1, Number(d1)),
-      end: new Date(year, m2 - 1, Number(d2)),
+      // A range such as "28 déc.-3 janv." ends in the following year.
+      end: new Date(m2 < m1 ? year + 1 : year, m2 - 1, Number(d2)),
     };
   }
 
@@ -66,24 +80,31 @@ export function parseRunningWeekRange(
 
 /**
  * Best-guess current running week: the week whose date range contains today, or
- * (when the plan's placeholder dates don't line up with the real calendar) the
- * week whose start date is closest to today.
+ * (when today falls outside the plan) the week whose start date is closest to today.
+ *
+ * Week labels carry no year, so the program's `startYear` anchors the first week and every
+ * later week moves to the next year as soon as its start would otherwise fall before the previous one.
  */
 export function guessCurrentRunningWeekId(
   program: RunningProgram,
   todayInput: Date = new Date()
 ): string {
   const today = atMidnight(todayInput);
-  const year = today.getFullYear();
-  const entries = program.phases.flatMap((phase) =>
-    phase.weeks.map((week) => ({
-      id: week.id,
-      range: parseRunningWeekRange(week.dateRange, year),
-    }))
-  );
-  const parsed = entries.filter(
-    (e): e is { id: string; range: { start: Date; end: Date } } => e.range !== null
-  );
+  let year = program.startYear;
+  let previousStart: Date | null = null;
+  const parsed: { id: string; range: { start: Date; end: Date } }[] = [];
+
+  for (const week of program.phases.flatMap((phase) => phase.weeks)) {
+    let range = parseRunningWeekRange(week.dateRange, year);
+    if (range && previousStart && range.start < previousStart) {
+      year += 1;
+      range = parseRunningWeekRange(week.dateRange, year);
+    }
+    if (range) {
+      previousStart = range.start;
+      parsed.push({ id: week.id, range });
+    }
+  }
 
   const containing = parsed.find((e) => today >= e.range.start && today <= e.range.end);
   if (containing) return containing.id;

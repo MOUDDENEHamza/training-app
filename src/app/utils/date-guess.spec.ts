@@ -24,28 +24,49 @@ describe('parseRunningWeekRange', () => {
     expect(range?.start).toEqual(new Date(2026, 9, 20));
     expect(range?.end).toEqual(new Date(2026, 9, 26));
   });
+
+  it('ends a range that spans New Year in the following year', () => {
+    const range = parseRunningWeekRange('28 déc.-3 janv.', 2026);
+    expect(range?.start).toEqual(new Date(2026, 11, 28));
+    expect(range?.end).toEqual(new Date(2027, 0, 3));
+  });
+
+  it('reads the winter and spring months', () => {
+    expect(parseRunningWeekRange('1-7 févr.', 2027)?.start).toEqual(new Date(2027, 1, 1));
+    expect(parseRunningWeekRange('1-7 mars', 2027)?.end).toEqual(new Date(2027, 2, 7));
+    expect(parseRunningWeekRange('29 mars-4 avril (semaine de course)', 2027)?.end).toEqual(
+      new Date(2027, 3, 4)
+    );
+  });
 });
 
 describe('guessCurrentRunningWeekId', () => {
   it('picks the week whose range contains today', () => {
-    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 6, 12))).toBe('S4');
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 11, 2))).toBe('S1');
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 11, 27))).toBe('S4');
   });
 
-  it('picks the first week of phase 2 once mid-July is reached', () => {
-    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 6, 14))).toBe('S5');
+  it('follows the plan across New Year', () => {
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 11, 31))).toBe('S5');
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2027, 0, 3))).toBe('S5');
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2027, 0, 4))).toBe('S6');
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2027, 2, 14))).toBe('S15');
   });
 
-  it('falls back to the nearest week when the date matches no exact range', () => {
-    // A date long before the plan starts should resolve to the very first week.
-    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 0, 1))).toBe('S1');
+  it('falls back to the first week before the plan starts', () => {
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 10, 27))).toBe('S1');
+  });
+
+  it('falls back to the last week once the race is over', () => {
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2027, 5, 1))).toBe('S18');
   });
 
   it('still picks the containing week on the last day of that week, regardless of time of day', () => {
     // Regression test: a real `new Date()` carries the current clock time, not midnight.
-    // S4 ends on 12 juil.; at 23:00 on the 12th we must still be "in" S4, not fall through
+    // S4 ends on 27 déc.; at 23:00 on the 27th we must still be "in" S4, not fall through
     // to the nearest-start fallback (which would wrongly favor S5 starting the next day).
-    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 6, 12, 23, 0))).toBe('S4');
-    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 6, 6, 0, 1))).toBe('S4');
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 11, 27, 23, 0))).toBe('S4');
+    expect(guessCurrentRunningWeekId(RUNNING_PROGRAM, new Date(2026, 11, 21, 0, 1))).toBe('S4');
   });
 });
 

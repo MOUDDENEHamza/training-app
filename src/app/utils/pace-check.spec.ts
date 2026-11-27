@@ -1,6 +1,44 @@
-import { RUNNING_PROGRAM } from '../data/running-program.data';
+import { RunningProgram } from '../data/models';
 import { paceCheckFor, paceChecks } from './pace-check';
 import { formatRaceTime } from './race-time';
+
+/**
+ * A self-contained program: the marathon plan has no benchmark sessions, but the pace check is
+ * generic and must keep working for any plan that marks a session "- test".
+ */
+const RUNNING_PROGRAM: RunningProgram = {
+  objective: '',
+  targetTime: '1h26',
+  startYear: 2026,
+  paces: [],
+  raceStrategy: '',
+  splitTargets: [
+    { distance: '5 km', time: "20'35" },
+    { distance: '10 km', time: "41'10" },
+  ],
+  phases: [
+    {
+      id: 'prepa-specifique',
+      title: '',
+      period: '',
+      duration: '',
+      objective: '',
+      columns: [],
+      weeks: [
+        {
+          id: 'S9',
+          dateRange: '10-16 août',
+          sessions: [{ label: 'S3 – Spécifique semi', content: "5 km allure semi (4'07) – test" }],
+        },
+        {
+          id: 'S13',
+          dateRange: '7-13 sept.',
+          sessions: [{ label: 'S3 – Spécifique semi', content: "10 km allure semi (4'07) – test" }],
+        },
+      ],
+    },
+  ],
+};
 
 const TEST_10K = "10 km allure semi (4'07) – test";
 const TEST_5K = "5 km allure semi (4'07) – test";
